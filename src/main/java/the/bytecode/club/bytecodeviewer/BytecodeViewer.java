@@ -137,6 +137,7 @@ public class BytecodeViewer
     public static List<Process> createdProcesses = new ArrayList<>();
 
     //Security Manager for dynamic analysis debugging
+    @SuppressWarnings("removal")
     public static SecurityMan sm = new SecurityMan();
 
     //GSON Reference
@@ -151,6 +152,17 @@ public class BytecodeViewer
     private static final Thread INSTALL_FAT_JAR = new Thread(new InstallFatJar(), "Install Fat-Jar");
     private static final Thread BOOT_CHECK = new Thread(new BootCheck(), "Boot Check");
     private static final TaskManager TASK_MANAGER = new TaskManager();
+
+    /**
+     * Main startup
+     *
+     * @param args files you want to open or CLI
+     */
+    @SuppressWarnings("removal")
+    private static void setSecurityManagerSafely(SecurityMan securityMan)
+    {
+        System.setSecurityManager(securityMan);
+    }
 
     /**
      * Main startup
@@ -172,7 +184,7 @@ public class BytecodeViewer
         // Set the security manager
         try
         {
-            System.setSecurityManager(sm);
+            setSecurityManagerSafely(sm);
         }
         catch (Throwable t)
         {
