@@ -159,7 +159,7 @@ public class AllatoriStringDecrypter extends Plugin
 
                                 try
                                 {
-                                    System.out.println("Loading " + decrypterClassName);
+                                    IO.println("Loading " + decrypterClassName);
 
                                     Class<?> decrypterClassList = BCV.loadClassIntoClassLoader(decrypterClassNode);
 
@@ -186,18 +186,17 @@ public class AllatoriStringDecrypter extends Plugin
                         }
                     }
                 }
-                case InvokeDynamicInsnNode methodi -> {
-                    if (methodi.getOpcode() == 0xba)
-                    {
-                        // TODO: Safe-reflection deobfuscator here
-                        // Allatori replaces invokeinterface and invokestatic with invokedynamic
+                case InvokeDynamicInsnNode methodi when methodi.getOpcode() == 0xba ->
+                {
+                    // TODO: Safe-reflection deobfuscator here
+                    // Allatori replaces invokeinterface and invokestatic with invokedynamic
 
-                        //log(methodi.bsm.getOwner()+" dot "+methodi.bsm.getName());
-                        //iList.set(methodi, new MethodInsnNode(0xb8, methodi.bsm.getOwner(), methodi.bsm.getName(), methodi.bsm.getDesc(), false));
+                    //log(methodi.bsm.getOwner()+" dot "+methodi.bsm.getName());
+                    //iList.set(methodi, new MethodInsnNode(0xb8, methodi.bsm.getOwner(), methodi.bsm.getName(), methodi.bsm.getDesc(), false));
 
-                    }
                 }
-                case null, default -> { }
+                case InvokeDynamicInsnNode methodi -> {}
+                case null, default -> {}
             }
 
             laststringldconstack = null;
